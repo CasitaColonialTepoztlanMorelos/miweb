@@ -68,10 +68,34 @@
     Excelente anfitrión. Llegarás a tu casita de Tepoztlán.">
     <meta property="twitter:image" content="https://casitacolonialtepoztlanmorelos.store/imagenes_hospedaje/imag1.webp">
 
+    <script>
+        try {
+            const savedTheme = localStorage.getItem('casita-theme');
+            if (savedTheme === 'light' || savedTheme === 'dark') {
+                document.documentElement.dataset.theme = savedTheme;
+            }
+        } catch (error) {
+            console.warn('No se pudo recuperar la preferencia de tema.', error);
+        }
+    </script>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        function fallbackHeroImage(image) {
+            const source = image.parentElement.querySelector('source');
+
+            if (!source || image.currentSrc === image.src) {
+                return;
+            }
+
+            console.error(`No se pudo cargar la imagen móvil de portada: ${image.currentSrc}. Se usará la imagen original.`);
+            source.remove();
+            image.onerror = null;
+            image.src = image.getAttribute('src');
+        }
+    </script>
 </head>
 
 <body>
@@ -98,7 +122,10 @@
                         <li><a href="#redes-sociales">CONTACTO</a></li>
                     </ul>
                 </nav>
-
+                <button class="theme-toggle" id="themeToggle" type="button" aria-label="Activar tema oscuro" title="Activar tema oscuro">
+                    <svg class="theme-toggle-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+                    <svg class="theme-toggle-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.6A8.5 8.5 0 0 1 8.4 3.8 8.5 8.5 0 1 0 20.2 15.6Z"></path></svg>
+                </button>
             </div>
         </div>
     </header>
@@ -106,10 +133,10 @@
     <section class="hero reveal">
         <div class="overlay"></div>
         <div class="hero-slider">
-            <div><img src="imagenes_hospedaje/x0.webp" alt="Vista de Casita Colonial en Tepoztlan"></div>
-            <div><img src="imagenes_hospedaje/x1.webp" alt="Interior de Casita Colonial"></div>
-            <div><img src="imagenes_hospedaje/x2.webp" alt="Alberca de Casita Colonial"></div>
-            <div><img src="imagenes_hospedaje/x3.webp" alt="Terraza con vista al Tepozteco"></div>
+            <div><picture><source media="(max-width: 768px)" srcset="imagenes_hospedaje/x0-mobile.webp"><img src="imagenes_hospedaje/x0.webp" alt="Vista de Casita Colonial en Tepoztlan" fetchpriority="high" loading="eager" decoding="sync" onerror="fallbackHeroImage(this)"></picture></div>
+            <div><picture><source media="(max-width: 768px)" srcset="imagenes_hospedaje/x1-mobile.webp"><img src="imagenes_hospedaje/x1.webp" alt="Interior de Casita Colonial" loading="eager" decoding="sync" onerror="fallbackHeroImage(this)"></picture></div>
+            <div><picture><source media="(max-width: 768px)" srcset="imagenes_hospedaje/x2-mobile.webp"><img src="imagenes_hospedaje/x2.webp" alt="Alberca de Casita Colonial" loading="eager" decoding="sync" onerror="fallbackHeroImage(this)"></picture></div>
+            <div><picture><source media="(max-width: 768px)" srcset="imagenes_hospedaje/x3-mobile.webp"><img src="imagenes_hospedaje/x3.webp" alt="Terraza con vista al Tepozteco" loading="eager" decoding="sync" onerror="fallbackHeroImage(this)"></picture></div>
         </div>
         <div class="hero-content">
             <h2 id="hero-animated-text">HOSPEDAJE CASITA COLONIAL TEPOZTLAN MORELOS</h2>
@@ -719,6 +746,30 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
     <script>
+        const themeToggle = document.getElementById('themeToggle');
+
+        if (themeToggle) {
+            const updateThemeToggle = () => {
+                const isDark = document.documentElement.dataset.theme === 'dark';
+                const nextAction = isDark ? 'Activar tema claro' : 'Activar tema oscuro';
+                themeToggle.setAttribute('aria-label', nextAction);
+                themeToggle.setAttribute('title', nextAction);
+            };
+
+            updateThemeToggle();
+            themeToggle.addEventListener('click', () => {
+                const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+                document.documentElement.dataset.theme = nextTheme;
+                updateThemeToggle();
+
+                try {
+                    localStorage.setItem('casita-theme', nextTheme);
+                } catch (error) {
+                    console.warn('No se pudo guardar la preferencia de tema.', error);
+                }
+            });
+        }
+
         $(document).ready(function () {
             // Smooth scrolling for navigation links
             $('a[href*="#"]').on('click', function (event) {
@@ -746,7 +797,10 @@
                         breakpoint: 768,
                         settings: {
                             arrows: false,
-                            dots: true
+                            dots: true,
+                            fade: false,
+                            speed: 450,
+                            cssEase: 'ease'
                         }
                     }
                 ]

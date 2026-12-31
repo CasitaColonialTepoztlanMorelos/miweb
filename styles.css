@@ -1,17 +1,11 @@
-﻿:root {
+:root {
     /* Dirección visual más tipo resort editorial */
     --bg-body: #f5f1ea;
     --bg-section: #ffffff;
     --bg-section-alt: #fbf7f1;
     --primary: #12343b;
-        color: #f3b18e;
-    }
-
-    .reviews-subtitle {
-        color: rgba(255, 255, 255, 0.62);
-    }
-
-    --accent-hover: #9f743b;
+    --accent: #df7058;
+    --accent-hover: #bd5543;
     --text-dark: #202020;
     --text-medium: #55534f;
     --text-light: #817d76;
@@ -38,6 +32,42 @@
 
 html {
     font-size: 16px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(91, 75, 93, 0.62) transparent;
+}
+
+::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(91, 75, 93, 0.5);
+    border-radius: 999px;
+    background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(190, 99, 130, 0.82);
+    background-clip: padding-box;
+}
+
+:root[data-theme="dark"] {
+    scrollbar-color: rgba(196, 151, 194, 0.62) transparent;
+}
+
+:root[data-theme="dark"]::-webkit-scrollbar-thumb {
+    background: rgba(196, 151, 194, 0.52);
+    background-clip: padding-box;
+}
+
+:root[data-theme="dark"]::-webkit-scrollbar-thumb:hover {
+    background: rgba(223, 112, 136, 0.84);
+    background-clip: padding-box;
 }
 
 body {
@@ -3734,10 +3764,13 @@ header {
     }
 
     .hero .hero-slider,
-    .hero .hero-slider .slick-list,
-    .hero .hero-slider .slick-track {
+    .hero .hero-slider .slick-list {
         width: 100%;
         max-width: 100%;
+    }
+
+    .hero .hero-slider .slick-track {
+        max-width: none;
     }
 }
 
@@ -3785,4 +3818,629 @@ header {
     .experience-strip-inner.is-marquee .experience-card {
         flex: 0 0 178px;
     }
+}
+
+/* ============ PULIDO RESPONSIVE ============ */
+:root {
+    --radius-sm: 12px;
+    --radius-md: 18px;
+    --radius-lg: 24px;
+}
+
+.btn,
+.developer-email,
+header nav ul li a {
+    border-radius: var(--radius-pill);
+}
+
+.feature-card,
+.contact-group,
+.review-card,
+.rules-accordion,
+.social-item a,
+.gallery .slick-slide > div {
+    border-radius: var(--radius-md);
+}
+
+.feature-icon,
+.reviews-proof-icon {
+    flex: 0 0 auto;
+}
+
+.feature-icon svg,
+.reviews-proof-icon svg,
+.reviews-section .reviews-cta-dual svg {
+    display: block;
+    flex: 0 0 auto;
+}
+
+.social-item a img,
+.group-icon,
+.dev-btn-icon,
+.reviews-section .google-reviews-link svg,
+.reviews-section .fb-reviews-link img {
+    flex: 0 0 auto;
+    object-fit: contain;
+}
+
+.feature-card,
+.social-item a,
+.review-card,
+.reviews-proof-card,
+.contact-group,
+.rules-accordion {
+    box-shadow: 0 8px 24px rgba(29, 45, 43, 0.08);
+}
+
+.feature-card:hover,
+.social-item a:hover,
+.reviews-proof-card:hover {
+    transform: translateY(-3px);
+}
+
+@media (max-width: 768px) {
+    .hero.reveal {
+        opacity: 1;
+        transform: none;
+    }
+
+    .hero .hero-slider img {
+        filter: none;
+        transform: none !important;
+        transition: none;
+    }
+
+    header {
+        margin-bottom: -100px !important;
+        padding: 8px 0;
+    }
+
+    header .container.header-flex {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 3px;
+        padding: 7px 18px 8px;
+    }
+
+    .brand-cta {
+        width: 100%;
+    }
+
+    header h1 {
+        font-size: 0.82rem !important;
+        letter-spacing: 2px;
+    }
+
+    .nav-wrapper {
+        width: 100%;
+        max-width: none;
+        justify-content: flex-start;
+        overflow: hidden;
+    }
+
+    header nav {
+        width: 100%;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    header nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    header nav ul {
+        width: max-content;
+        min-width: 100%;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        gap: 4px;
+    }
+
+    header nav ul li a {
+        display: block;
+        padding: 8px 11px !important;
+        font-size: 0.62rem !important;
+        letter-spacing: 0.8px;
+    }
+
+    .container {
+        padding-right: 20px;
+        padding-left: 20px;
+    }
+
+    .description .container {
+        gap: 28px;
+    }
+
+    .feature-card {
+        min-width: 0;
+        padding: 18px 16px;
+    }
+
+    .feature-card > div {
+        min-width: 0;
+    }
+
+    .experience-heading,
+    .experience-strip-inner {
+        width: calc(100% - 40px);
+    }
+
+    #redes-sociales .social-media-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    #redes-sociales .social-item a {
+        min-height: 112px;
+        justify-content: center;
+        padding: 16px 10px;
+    }
+
+    #redes-sociales .reserve-form > * {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .gallery img {
+        width: 100%;
+        object-fit: cover;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero,
+    .hero .hero-slider,
+    .hero .hero-slider img {
+        min-height: 540px;
+        height: min(760px, 88svh);
+    }
+
+    .hero .hero-content h2 {
+        max-width: 12ch;
+        font-size: clamp(2rem, 10vw, 3.25rem) !important;
+        line-height: 1.02;
+        letter-spacing: -0.6px;
+    }
+
+    .hero .hero-content::before {
+        font-size: 0.58rem;
+        letter-spacing: 1.8px;
+    }
+
+    .hero-actions {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .hero-actions .btn {
+        max-width: 100%;
+        min-height: 46px;
+        height: auto;
+        padding: 14px 18px !important;
+        font-size: 0.72rem !important;
+        white-space: normal;
+    }
+
+    section {
+        padding: 72px 0;
+    }
+
+    section h3 {
+        font-size: clamp(1.8rem, 8vw, 2.25rem);
+    }
+
+    .feature-grid {
+        gap: 10px;
+    }
+
+    .feature-card {
+        min-height: 0;
+        gap: 13px;
+        padding: 16px 14px;
+        border-radius: 18px;
+    }
+
+    .feature-icon {
+        width: 36px;
+        height: 36px;
+        flex-basis: 36px;
+    }
+
+    .feature-icon svg {
+        width: 19px;
+        height: 19px;
+    }
+
+    .experience-heading,
+    .experience-strip-inner {
+        width: calc(100% - 36px);
+    }
+
+    #redes-sociales > .container {
+        width: calc(100% - 24px);
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    #redes-sociales .social-media-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #redes-sociales .social-item a p {
+        white-space: normal;
+    }
+
+    #redes-sociales .contact-group-header {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    #redes-sociales .contact-group-header > div {
+        min-width: 0;
+    }
+
+    .reserve-float {
+        right: 14px;
+        bottom: max(14px, env(safe-area-inset-bottom));
+        min-height: 46px;
+        padding: 11px 15px;
+    }
+}
+
+@media (max-width: 360px) {
+    .container {
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    header .container.header-flex {
+        padding-right: 14px;
+        padding-left: 14px;
+    }
+
+    .hero .hero-content {
+        left: 16px !important;
+        width: calc(100% - 32px) !important;
+    }
+
+    .reviews-section > .container {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+}
+
+/* ============ TEMA OSCURO ============ */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg-body: #191522;
+    --bg-section: #292337;
+    --bg-section-alt: #211c2f;
+    --primary: #d8e5e1;
+    --text-dark: #edf2ef;
+    --text-medium: #c0cbc6;
+    --text-light: #9ba9a3;
+    --border-light: rgba(231, 216, 244, 0.14);
+    --shadow-sm: 0 8px 22px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 18px 42px rgba(0, 0, 0, 0.27);
+    --shadow-lg: 0 30px 70px rgba(0, 0, 0, 0.34);
+}
+
+:root[data-theme="dark"] body {
+    background-color: var(--bg-body);
+    background-image:
+        radial-gradient(1000px 650px at -10% -20%, rgba(133, 84, 166, 0.16), transparent 60%),
+        radial-gradient(900px 700px at 110% 10%, rgba(190, 99, 130, 0.12), transparent 55%),
+        linear-gradient(180deg, #201a2d 0%, #17131f 100%);
+    color: var(--text-dark);
+}
+
+:root[data-theme="dark"] .description,
+:root[data-theme="dark"] .experience-strip,
+:root[data-theme="dark"] .reviews-section,
+:root[data-theme="dark"] .rules,
+:root[data-theme="dark"] .social-media {
+    background-color: var(--bg-body);
+}
+
+:root[data-theme="dark"] .feature-card,
+:root[data-theme="dark"] .review-card,
+:root[data-theme="dark"] .rules-accordion,
+:root[data-theme="dark"] .rules-accordion summary,
+:root[data-theme="dark"] .contact-group,
+:root[data-theme="dark"] .social-item a,
+:root[data-theme="dark"] #redes-sociales > .container {
+    background-color: var(--bg-section);
+    border-color: var(--border-light);
+}
+
+:root[data-theme="dark"] .experience-strip {
+    background-color: #211b30;
+}
+
+:root[data-theme="dark"] .feature-card h4,
+:root[data-theme="dark"] .contact-group-header h4,
+:root[data-theme="dark"] .rules-accordion summary,
+:root[data-theme="dark"] .social-item a p,
+:root[data-theme="dark"] .reserve-field > span {
+    color: var(--text-dark);
+}
+
+:root[data-theme="dark"] .feature-card p,
+:root[data-theme="dark"] .description-intro > p,
+:root[data-theme="dark"] .experience-heading p,
+:root[data-theme="dark"] .contact-group .group-subtitle,
+:root[data-theme="dark"] .social-item p {
+    color: var(--text-medium);
+}
+
+:root[data-theme="dark"] .reserve-form input,
+:root[data-theme="dark"] .reserve-form select,
+:root[data-theme="dark"] .reserve-form textarea {
+    color: var(--text-dark);
+    background: #1c1828;
+    border-color: var(--border-light);
+}
+
+:root[data-theme="dark"] .reserve-form input::placeholder,
+:root[data-theme="dark"] .reserve-form textarea::placeholder {
+    color: var(--text-light);
+}
+
+:root[data-theme="dark"] .reviews-section > .container {
+    background: #3a2a45;
+}
+
+:root[data-theme="dark"] .reviews-section .overall-rating,
+:root[data-theme="dark"] .reviews-proof-card {
+    color: #edf2ef;
+    background: #49364c;
+    border-color: rgba(231, 216, 244, 0.16);
+}
+
+:root[data-theme="dark"] .reviews-section .rating-number,
+:root[data-theme="dark"] .reviews-section .rating-label,
+:root[data-theme="dark"] .reviews-proof-card h4 {
+    color: #edf2ef;
+}
+
+:root[data-theme="dark"] .reviews-proof-card p {
+    color: #c0cbc6;
+}
+
+.theme-toggle {
+    display: inline-grid;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    color: #fffaf2;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: color 220ms ease;
+}
+
+.theme-toggle:hover {
+    color: #f3b18e;
+}
+
+.theme-toggle:focus-visible {
+    outline: 3px solid #f3b18e;
+    outline-offset: 3px;
+}
+
+.theme-toggle svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.7;
+}
+
+.theme-toggle-sun {
+    display: none;
+}
+
+.theme-toggle-moon {
+    display: block;
+}
+
+:root[data-theme="dark"] .theme-toggle-sun {
+    display: block;
+}
+
+:root[data-theme="dark"] .theme-toggle-moon {
+    display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle {
+    color: #f0d9eb;
+    background: transparent;
+    border-color: transparent;
+}
+
+:root[data-theme="dark"] .theme-toggle:hover {
+    color: #f3b18e;
+}
+
+@media (max-width: 768px) {
+    .theme-toggle {
+        width: 36px;
+        height: 36px;
+        margin: 2px 6px;
+        flex: 0 0 36px;
+    }
+
+    header .nav-wrapper {
+        gap: 6px;
+        min-width: 0;
+    }
+
+    header .nav-wrapper nav {
+        width: 0;
+        min-width: 0;
+        flex: 1 1 auto;
+    }
+}
+
+:root[data-theme="dark"] header,
+:root[data-theme="dark"] header:hover,
+:root[data-theme="dark"] header.is-hover {
+    background: transparent !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+}
+
+:root[data-theme="dark"] header h1,
+:root[data-theme="dark"] header .brand-sub,
+:root[data-theme="dark"] header nav ul li a,
+:root[data-theme="dark"] header:hover h1,
+:root[data-theme="dark"] header:hover .brand-sub,
+:root[data-theme="dark"] header:hover nav ul li a {
+    color: #edf2ef !important;
+    text-shadow: none !important;
+}
+
+:root[data-theme="dark"] header nav ul li a:hover,
+:root[data-theme="dark"] header:hover nav ul li a:hover {
+    color: #f3b18e !important;
+    background: rgba(243, 177, 142, 0.12) !important;
+}
+
+:root[data-theme="dark"] header .theme-toggle {
+    color: #f0d9eb !important;
+    background: transparent !important;
+    border-color: transparent !important;
+}
+
+:root[data-theme="dark"] header .theme-toggle:hover {
+    color: #f3b18e !important;
+    background: transparent !important;
+    border-color: transparent !important;
+}
+
+header:hover .theme-toggle {
+    color: var(--primary);
+    background: transparent !important;
+    border-color: transparent;
+}
+
+:root[data-theme="dark"] section h3,
+:root[data-theme="dark"] .experience-heading h2,
+:root[data-theme="dark"] .description-location strong,
+:root[data-theme="dark"] .rules-accordion summary,
+:root[data-theme="dark"] .rules-list li,
+:root[data-theme="dark"] .developer-promo h3,
+:root[data-theme="dark"] .developer-promo p {
+    color: var(--text-dark);
+}
+
+:root[data-theme="dark"] .rules-contact {
+    color: #edf2ef;
+    background: #382944;
+}
+
+:root[data-theme="dark"] footer,
+:root[data-theme="dark"] #scrollTopBtn {
+    color: #d4dfda;
+    background: #17131f;
+}
+
+:root[data-theme="dark"] #redes-sociales {
+    background: #191522;
+}
+
+:root[data-theme="dark"] #redes-sociales > .container {
+    background: #3a2a45;
+    border-color: rgba(243, 177, 142, 0.22);
+}
+
+:root[data-theme="dark"] #redes-sociales .reserve-form,
+:root[data-theme="dark"] #redes-sociales .contact-group {
+    background: #292337;
+    border-color: var(--border-light);
+}
+
+:root[data-theme="dark"] #redes-sociales .reserve-field,
+:root[data-theme="dark"] #redes-sociales .reserve-field > span,
+:root[data-theme="dark"] #redes-sociales .contact-group-header h4,
+:root[data-theme="dark"] #redes-sociales .contact-group-header p,
+:root[data-theme="dark"] #redes-sociales .group-subtitle {
+    color: var(--text-dark);
+}
+
+:root[data-theme="dark"] #redes-sociales .reserve-form input,
+:root[data-theme="dark"] #redes-sociales .reserve-form select {
+    color: #edf2ef;
+    background: #1c1828;
+    border-color: var(--border-light);
+}
+
+:root[data-theme="dark"] #redes-sociales .airbnb-header h4 {
+    color: #ffaaa1;
+}
+
+:root[data-theme="dark"] #redes-sociales .contact-group-header {
+    border-bottom-color: var(--border-light);
+}
+
+:root[data-theme="dark"] #redes-sociales .social-item a {
+    color: var(--text-dark);
+    background: #211c2f;
+    border-color: var(--border-light);
+}
+
+:root[data-theme="dark"] #redes-sociales .social-item a:hover {
+    background: #382944;
+    border-color: #e0a677;
+}
+
+:root[data-theme="dark"] #redes-sociales .social-item a p {
+    color: var(--text-dark);
+}
+
+:root[data-theme="dark"] .reviews-section .overall-rating,
+:root[data-theme="dark"] .reviews-section .reviews-proof-card,
+:root[data-theme="dark"] .reviews-section .review-card {
+    background: #49364c;
+    border-color: rgba(231, 216, 244, 0.16);
+}
+
+:root[data-theme="dark"] .reviews-section .reviews-btn {
+    color: #edf2ef;
+    background: #594263;
+    border-color: rgba(231, 216, 244, 0.18);
+}
+
+:root[data-theme="dark"] .reviews-section .reviews-cta-dual a {
+    color: #edf2ef;
+    background: #594263;
+    border-color: rgba(231, 216, 244, 0.18);
+}
+
+:root[data-theme="dark"] .reviews-section .reviews-cta-dual a:hover {
+    color: #fff;
+    background: #694c73;
+}
+
+:root[data-theme="dark"] .reviews-section .rating-number,
+:root[data-theme="dark"] .reviews-section .rating-label,
+:root[data-theme="dark"] .reviews-section .reviews-proof-card h4,
+:root[data-theme="dark"] .reviews-section .reviews-proof-card p {
+    color: #edf2ef;
+}
+
+:root[data-theme="dark"] .rooms {
+    background: #352453;
+}
+
+:root[data-theme="dark"] .developer-promo {
+    background: #302142;
 }
